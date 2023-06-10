@@ -1,7 +1,5 @@
-﻿using System;
-
-using Ranna.Services;
-
+﻿using Ranna.Services;
+using System;
 using Windows.ApplicationModel.Activation;
 using Windows.UI.Xaml;
 
@@ -46,7 +44,12 @@ namespace Ranna
 
         private ActivationService CreateActivationService()
         {
-            return new ActivationService(this, typeof(Views.MainPage));
+            return new ActivationService(this, typeof(Views.MainPage), new Lazy<UIElement>(CreateShell));
+        }
+
+        private UIElement CreateShell()
+        {
+            return new Views.ShellPage();
         }
     }
 }
