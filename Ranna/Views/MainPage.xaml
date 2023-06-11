@@ -4,25 +4,63 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Style="{StaticResource PageStyle}"
+    xmlns:winui="using:Microsoft.UI.Xaml.Controls"
     mc:Ignorable="d">
-    <Grid x:Name="ContentArea" Margin="{StaticResource MediumLeftRightMargin}">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="48" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
 
+    <Grid
+        Padding="40,0,40,40"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        ColumnSpacing="0"
+        RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
         <TextBlock
-            Grid.Row="0"
-            x:Uid="Main_Title"
-            Style="{StaticResource PageTitleStyle}" />
-        <Grid
-            Grid.Row="1" 
-            Background="{ThemeResource SystemControlPageBackgroundChromeLowBrush}">
-            <!--
-                The SystemControlPageBackgroundChromeLowBrush background represents where you should place your content. 
-                Place your content here.
-            -->
-        </Grid>
+            Grid.ColumnSpan="3"
+            HorizontalAlignment="Center"
+            FontSize="200"
+            FontWeight="Bold"
+            Text="61" />
+        <winui:NumberBox
+            Grid.Row="1"
+            MinWidth="170"
+            Minimum="0"
+            PlaceholderText="0"
+            ValidationMode="InvalidInputOverwritten" />
+        <Line
+            Grid.Row="1"
+            Grid.Column="1"
+            Margin="20,0,20,0"
+            VerticalAlignment="Center"
+            Stroke="Gray"
+            StrokeEndLineCap="Round"
+            StrokeStartLineCap="Round"
+            StrokeThickness="2"
+            X1="0"
+            X2="20" />
+        <winui:NumberBox
+            Grid.Row="1"
+            Grid.Column="2"
+            MinWidth="170"
+            Minimum="1"
+            PlaceholderText="1000"
+            ValidationMode="InvalidInputOverwritten" />
+        <Button
+            Grid.Row="2"
+            Grid.ColumnSpan="3"
+            MinWidth="150"
+            Margin="0,30,0,0"
+            HorizontalAlignment="Center"
+            Content="Generate"
+            Style="{StaticResource AccentButtonStyle}" />
     </Grid>
+
 </Page>
