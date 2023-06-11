@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Ranna.Helpers;
 using Ranna.Services;
+using System;
 using System.Threading.Tasks;
 using Windows.ApplicationModel;
 using Windows.System;
@@ -53,6 +54,14 @@ namespace Ranna.ViewModels
             ElementTheme = elementTheme;
             await ThemeSelectorService.SetThemeAsync(elementTheme);
         }
+
+        [RelayCommand]
+        private async void RateAndReview() =>
+            _ = await Launcher.LaunchUriAsync(new Uri("ms-windows-store://review/?ProductId=9MTCSJS9G777"));
+
+        [RelayCommand]
+        private async void MyApps() =>
+            _ = await Launcher.LaunchUriAsync(new Uri("ms-windows-store://publisher/?name=Alex Falcon Flores"));
 
         public SettingsViewModel()
         {
