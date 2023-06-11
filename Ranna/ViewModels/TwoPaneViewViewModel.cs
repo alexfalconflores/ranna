@@ -1,20 +1,16 @@
-﻿using System;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Ranna.Core.Models;
+using Ranna.Core.Services;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
-
-using Microsoft.Toolkit.Mvvm.ComponentModel;
-using Microsoft.Toolkit.Mvvm.Input;
-
-using Ranna.Core.Models;
-using Ranna.Core.Services;
-
 using WinUI = Microsoft.UI.Xaml.Controls;
 
 namespace Ranna.ViewModels
 {
-    public class TwoPaneViewViewModel : ObservableObject
+    public partial class TwoPaneViewViewModel : ObservableObject
     {
         private WinUI.TwoPaneView _twoPaneView;
         private bool _isGoBackButtonVisible;
