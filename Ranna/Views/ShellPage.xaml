@@ -109,6 +109,8 @@
                 Padding="6"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Center"
+                Background="Transparent"
+                BorderBrush="Transparent"
                 Command="{x:Bind ViewModel.PageViewsSettingsCommand}">
                 <winui:AnimatedIcon
                     x:Name="SettingAnimatedIcon"
