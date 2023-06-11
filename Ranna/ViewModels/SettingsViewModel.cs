@@ -1,77 +1,86 @@
-﻿using System;
-using System.Threading.Tasks;
-using System.Windows.Input;
-
-using Microsoft.Toolkit.Mvvm.ComponentModel;
-using Microsoft.Toolkit.Mvvm.Input;
-
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Ranna.Helpers;
 using Ranna.Services;
-
+using System.Threading.Tasks;
 using Windows.ApplicationModel;
+using Windows.System;
 using Windows.UI.Xaml;
 
 namespace Ranna.ViewModels
 {
     // TODO: Add other settings as necessary. For help see https://github.com/microsoft/TemplateStudio/blob/main/docs/UWP/pages/settings.md
-    public class SettingsViewModel : ObservableObject
+    public partial class SettingsViewModel : ObservableObject
     {
-        private ElementTheme _elementTheme = ThemeSelectorService.Theme;
+        private readonly Package package = Package.Current;
+        private readonly PackageId packageId;
 
-        public ElementTheme ElementTheme
+        [ObservableProperty]
+        private ElementTheme elementTheme = ThemeSelectorService.Theme;
+
+        [ObservableProperty]
+        private string versionDescription;
+
+        [ObservableProperty]
+        private string appDisplayName;
+
+        [ObservableProperty]
+        private ProcessorArchitecture appArchitecture;
+
+        //private ICommand _switchThemeCommand;
+
+        //public ICommand SwitchThemeCommand
+        //{
+        //    get
+        //    {
+        //        if (_switchThemeCommand == null)
+        //        {
+        //            _switchThemeCommand = new RelayCommand<ElementTheme>(
+        //                async (param) =>
+        //                {
+        //                    ElementTheme = param;
+        //                    await ThemeSelectorService.SetThemeAsync(param);
+        //                });
+        //        }
+
+        //        return _switchThemeCommand;
+        //    }
+        //}
+
+        [RelayCommand]
+        private async void SwitchTheme(ElementTheme elementTheme)
         {
-            get { return _elementTheme; }
-
-            set { SetProperty(ref _elementTheme, value); }
-        }
-
-        private string _versionDescription;
-
-        public string VersionDescription
-        {
-            get { return _versionDescription; }
-
-            set { SetProperty(ref _versionDescription, value); }
-        }
-
-        private ICommand _switchThemeCommand;
-
-        public ICommand SwitchThemeCommand
-        {
-            get
-            {
-                if (_switchThemeCommand == null)
-                {
-                    _switchThemeCommand = new RelayCommand<ElementTheme>(
-                        async (param) =>
-                        {
-                            ElementTheme = param;
-                            await ThemeSelectorService.SetThemeAsync(param);
-                        });
-                }
-
-                return _switchThemeCommand;
-            }
+            ElementTheme = elementTheme;
+            await ThemeSelectorService.SetThemeAsync(elementTheme);
         }
 
         public SettingsViewModel()
         {
+            packageId = package.Id;
         }
 
         public async Task InitializeAsync()
         {
-            VersionDescription = GetVersionDescription();
+            GetAppDisplayName();
+            GetVersionDescription();
+            GetProcesorArchitecture();
             await Task.CompletedTask;
         }
-
-        private string GetVersionDescription()
+        private void GetAppDisplayName()
         {
-            var appName = "AppDisplayName".GetLocalized();
-            var package = Package.Current;
-            var packageId = package.Id;
-            var version = packageId.Version;
+            AppDisplayName = "AppDisplayName".GetLocalized();
+        }
 
-            return $"{appName} - {version.Major}.{version.Minor}.{version.Build}.{version.Revision}";
+        private void GetVersionDescription()
+        {
+            PackageVersion version = packageId.Version;
+
+            VersionDescription = $"{version.Major}.{version.Minor}.{version.Build}.{version.Revision}";
+        }
+
+        private void GetProcesorArchitecture()
+        {
+            AppArchitecture = packageId.Architecture;
         }
     }
 }
