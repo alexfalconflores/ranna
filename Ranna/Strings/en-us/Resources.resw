@@ -133,45 +133,41 @@
     <value>TwoPaneView</value>
     <comment>Title for TwoPaneViewPage</comment>
   </data>
-  <data name="Settings_Theme.Text" xml:space="preserve">
-    <value>Choose Theme</value>
-    <comment>Choose theme text for Settings</comment>
+  <data name="Settings_Theme.Header" xml:space="preserve">
+    <value>App theme</value>
+    <comment>Header theme text for Settings</comment>
   </data>
   <data name="Settings_Theme_Dark.Content" xml:space="preserve">
     <value>Dark</value>
     <comment>Dark theme text for Settings</comment>
   </data>
   <data name="Settings_Theme_Default.Content" xml:space="preserve">
-    <value>Windows default</value>
+    <value>Use system setting</value>
     <comment>Windows default theme text for Settings</comment>
   </data>
   <data name="Settings_Theme_Light.Content" xml:space="preserve">
     <value>Light</value>
     <comment>Light theme text for Settings</comment>
   </data>
-  <data name="Settings_About.Text" xml:space="preserve">    
+  <data name="Settings_About.Text" xml:space="preserve">
     <value>About this application</value>
     <comment>About this application title for Settings</comment>
   </data>
-  <data name="Settings_AboutDescription.Text" xml:space="preserve">    
+  <data name="Settings_AboutDescription.Text" xml:space="preserve">
     <value>Settings page placeholder text.  Your app description goes here.</value>
     <comment>About this application description for Settings</comment>
   </data>
-  <data name="Settings_PrivacyTermsLink.Content" xml:space="preserve">    
+  <data name="Settings_PrivacyTermsLink.Content" xml:space="preserve">
     <value>Privacy Statement</value>
     <comment>Privacy Statement link content for Settings</comment>
   </data>
-  <data name="Settings_PrivacyTermsLink.NavigateUri" xml:space="preserve">  
+  <data name="Settings_PrivacyTermsLink.NavigateUri" xml:space="preserve">
     <value>https://YourPrivacyUrlGoesHere/</value>
     <comment>Here is your Privacy Statement url for Settings</comment>
   </data>
-  <data name="Settings_Personalization.Text" xml:space="preserve">   
+  <data name="Settings_Personalization.Text" xml:space="preserve">
     <value>Personalization</value>
     <comment>Personalization text for Settings</comment>
-  </data>
-  <data name="Settings_Title.Text" xml:space="preserve">
-    <value>Settings</value>
-    <comment>Page title for SettingsPage</comment>
   </data>
   <data name="WhatsNew_Body.Text" xml:space="preserve">
     <value>Replace the content of this dialog with whatever content is appropriate to your app.
@@ -213,5 +209,33 @@ Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Ma
   <data name="FirstRunDialog.PrimaryButtonText" xml:space="preserve">
     <value>Ok</value>
     <comment>First use prompt message primary button text</comment>
+  </data>
+  <data name="Settings_Page.Text" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Title Page</comment>
+  </data>
+  <data name="Settings_Theme.Description" xml:space="preserve">
+    <value>Select which app theme to display</value>
+    <comment>Description theme text for Settings</comment>
+  </data>
+  <data name="Feedback.Content" xml:space="preserve">
+    <value>Feedback</value>
+    <comment>Feedback</comment>
+  </data>
+  <data name="Library_Description.Text" xml:space="preserve">
+    <value>The following libraries have been used in this app:</value>
+    <comment>The Following libraries have been used in this app:</comment>
+  </data>
+  <data name="Library_Used.Header" xml:space="preserve">
+    <value>Libraries</value>
+    <comment>Libraries Header</comment>
+  </data>
+  <data name="My_Apps.Content" xml:space="preserve">
+    <value>My apps</value>
+    <comment>My apps</comment>
+  </data>
+  <data name="Rate_Review.Content" xml:space="preserve">
+    <value>Rate and review</value>
+    <comment>Rate and review</comment>
   </data>
 </root>
