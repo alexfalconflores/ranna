@@ -39,9 +39,9 @@ namespace Ranna.ViewModels
 
 
         [RelayCommand]
-        private void OnPageViewsMain() => NavigationService.Navigate(typeof(Views.MainPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromLeft });
+        private void OnPageViewsMain() => NavigationService.Navigate(typeof(Views.MainPage), null, new SuppressNavigationTransitionInfo());
         [RelayCommand]
-        private void OnPageViewsSettings() => NavigationService.Navigate(typeof(Views.SettingsPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromRight });
+        private void OnPageViewsSettings() => NavigationService.Navigate(typeof(Views.SettingsPage), null, new SuppressNavigationTransitionInfo());
         [RelayCommand]
         private void OnPageViewsBack() => NavigationService.GoBack();
 
