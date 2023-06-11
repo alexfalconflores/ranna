@@ -24,12 +24,12 @@
             <TextBlock
                 x:Uid="Settings_Page"
                 FontFamily="Segoe UI Variable Display"
-                Style="{StaticResource TitleLargeTextBlockStyle}" />
+                Style="{StaticResource TitleTextBlockStyle}" />
             <TextBlock
                 x:Uid="Settings_Personalization"
                 Margin="{StaticResource MediumTopMargin}"
                 FontFamily="Segoe UI Variable Text"
-                Style="{ThemeResource SubtitleTextBlockStyle}" />
+                Style="{ThemeResource NavigationViewItemHeaderTextStyle}" />
             <labs:SettingsExpander
                 x:Name="SettingsExpanderComponent"
                 x:Uid="Settings_Theme"
@@ -91,13 +91,16 @@
                 x:Uid="Settings_About"
                 Margin="{StaticResource MediumTopMargin}"
                 FontFamily="Segoe UI Variable Text"
-                Style="{ThemeResource SubtitleTextBlockStyle}" />
+                Style="{ThemeResource NavigationViewItemHeaderTextStyle}" />
 
             <labs:SettingsExpander Description="Alex Falcon Flores" Header="{x:Bind ViewModel.AppDisplayName, Mode=OneWay}">
                 <labs:SettingsExpander.HeaderIcon>
                     <winui:ImageIcon Source="ms-appx:///Assets/AppLogo.svg" />
                 </labs:SettingsExpander.HeaderIcon>
-                <TextBlock FontSize="12" Text="{x:Bind ViewModel.VersionDescription}" />
+                <TextBlock
+                    FontSize="12"
+                    Style="{ThemeResource DetailBodyBaseMediumStyle}"
+                    Text="{x:Bind ViewModel.VersionDescription}" />
                 <labs:SettingsExpander.Items>
                     <labs:SettingsCard>
                         <StackPanel>
