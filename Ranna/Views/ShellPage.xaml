@@ -19,114 +19,113 @@
         </ic:EventTriggerBehavior>
     </i:Interaction.Behaviors>
 
-    <ScrollViewer>
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="48" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <Grid x:Name="AppTitleBar" Background="Transparent">
-                <Grid.OpacityTransition>
-                    <ScalarTransition Duration="0:0:0.083" />
-                </Grid.OpacityTransition>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition x:Name="LeftTitleBarMarginColumn" />
-                    <ColumnDefinition Width="auto" />
-                    <ColumnDefinition Width="auto" />
-                    <ColumnDefinition Width="16" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition x:Name="RightTitleBarMarginColumn" Width="0" />
-                </Grid.ColumnDefinitions>
-                <Rectangle
-                    Grid.Column="1"
-                    Width="32"
-                    Fill="Transparent"
-                    Visibility="{x:Bind ViewModel.IsBackButtonVisible, Mode=OneWay}" />
-                <Image
-                    Grid.Column="2"
-                    Width="16"
-                    Margin="8,0,0,0"
-                    VerticalAlignment="Center"
-                    Source="ms-appx:///Assets/AppLogo.svg">
-                    <Image.Transitions>
-                        <TransitionCollection>
-                            <RepositionThemeTransition />
-                        </TransitionCollection>
-                    </Image.Transitions>
-                </Image>
-                <TextBlock
-                    x:Name="AppTitle"
-                    Grid.Column="4"
-                    Margin="0,1,0,0"
-                    VerticalAlignment="Center"
-                    FontFamily="Segoe UI Variable Text"
-                    FontSize="12"
-                    Text="Ranna">
-                    <TextBlock.Transitions>
-                        <TransitionCollection>
-                            <RepositionThemeTransition />
-                        </TransitionCollection>
-                    </TextBlock.Transitions>
-                    <TextBlock.OpacityTransition>
-                        <ScalarTransition Duration="0:0:0.1" />
-                    </TextBlock.OpacityTransition>
-                </TextBlock>
-            </Grid>
-            <Grid HorizontalAlignment="Stretch">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition x:Name="LeftMarginColumn" />
-                    <ColumnDefinition x:Name="BackButtonColumn" Width="auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition x:Name="RightMarginColumn" />
-                </Grid.ColumnDefinitions>
-                <Button
-                    x:Name="GoBackButton"
-                    Grid.Column="1"
-                    Width="32"
-                    Margin="0,0,2,0"
-                    Padding="6"
-                    VerticalAlignment="Center"
-                    Background="Transparent"
-                    BorderBrush="Transparent"
-                    Command="{x:Bind ViewModel.PageViewsBackCommand}"
-                    IsEnabled="{x:Bind ViewModel.IsBackEnabled, Mode=OneWay}"
-                    Visibility="{x:Bind ViewModel.IsBackButtonVisible, Mode=OneWay}">
-                    <winui:AnimatedIcon
-                        x:Name="BackAnimatedIcon"
-                        Width="16"
-                        Height="16">
-                        <winui:AnimatedIcon.Source>
-                            <animatedvisuals:AnimatedBackVisualSource />
-                        </winui:AnimatedIcon.Source>
-                        <winui:AnimatedIcon.FallbackIconSource>
-                            <winui:SymbolIconSource Symbol="Back" />
-                        </winui:AnimatedIcon.FallbackIconSource>
-                    </winui:AnimatedIcon>
-                </Button>
-                <Button
-                    Grid.Column="2"
-                    Padding="6"
-                    HorizontalAlignment="Right"
-                    VerticalAlignment="Center"
-                    Command="{x:Bind ViewModel.PageViewsSettingsCommand}">
-                    <winui:AnimatedIcon
-                        x:Name="SettingAnimatedIcon"
-                        Width="16"
-                        Height="16">
-                        <winui:AnimatedIcon.Source>
-                            <animatedvisuals:AnimatedSettingsVisualSource />
-                        </winui:AnimatedIcon.Source>
-                        <winui:AnimatedIcon.FallbackIconSource>
-                            <winui:SymbolIconSource Symbol="Setting" />
-                        </winui:AnimatedIcon.FallbackIconSource>
-                    </winui:AnimatedIcon>
-                </Button>
-            </Grid>
 
-            <Frame x:Name="shellFrame" Grid.Row="1" />
-
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid x:Name="AppTitleBar" Background="Transparent">
+            <Grid.OpacityTransition>
+                <ScalarTransition Duration="0:0:0.083" />
+            </Grid.OpacityTransition>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftTitleBarMarginColumn" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="auto" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition x:Name="RightTitleBarMarginColumn" Width="0" />
+            </Grid.ColumnDefinitions>
+            <Rectangle
+                Grid.Column="1"
+                Width="32"
+                Fill="Transparent"
+                Visibility="{x:Bind ViewModel.IsBackButtonVisible, Mode=OneWay}" />
+            <Image
+                Grid.Column="2"
+                Width="16"
+                Margin="8,0,0,0"
+                VerticalAlignment="Center"
+                Source="ms-appx:///Assets/AppLogo.svg">
+                <Image.Transitions>
+                    <TransitionCollection>
+                        <RepositionThemeTransition />
+                    </TransitionCollection>
+                </Image.Transitions>
+            </Image>
+            <TextBlock
+                x:Name="AppTitle"
+                Grid.Column="4"
+                Margin="0,1,0,0"
+                VerticalAlignment="Center"
+                FontFamily="Segoe UI Variable Text"
+                FontSize="12"
+                Text="Ranna">
+                <TextBlock.Transitions>
+                    <TransitionCollection>
+                        <RepositionThemeTransition />
+                    </TransitionCollection>
+                </TextBlock.Transitions>
+                <TextBlock.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.1" />
+                </TextBlock.OpacityTransition>
+            </TextBlock>
         </Grid>
+        <Grid HorizontalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="LeftMarginColumn" />
+                <ColumnDefinition x:Name="BackButtonColumn" Width="auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition x:Name="RightMarginColumn" />
+            </Grid.ColumnDefinitions>
+            <Button
+                x:Name="GoBackButton"
+                Grid.Column="1"
+                Width="32"
+                Margin="0,0,2,0"
+                Padding="6"
+                VerticalAlignment="Center"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                Command="{x:Bind ViewModel.PageViewsBackCommand}"
+                IsEnabled="{x:Bind ViewModel.IsBackEnabled, Mode=OneWay}"
+                Visibility="{x:Bind ViewModel.IsBackButtonVisible, Mode=OneWay}">
+                <winui:AnimatedIcon
+                    x:Name="BackAnimatedIcon"
+                    Width="16"
+                    Height="16">
+                    <winui:AnimatedIcon.Source>
+                        <animatedvisuals:AnimatedBackVisualSource />
+                    </winui:AnimatedIcon.Source>
+                    <winui:AnimatedIcon.FallbackIconSource>
+                        <winui:SymbolIconSource Symbol="Back" />
+                    </winui:AnimatedIcon.FallbackIconSource>
+                </winui:AnimatedIcon>
+            </Button>
+            <Button
+                Grid.Column="2"
+                Padding="6"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Command="{x:Bind ViewModel.PageViewsSettingsCommand}">
+                <winui:AnimatedIcon
+                    x:Name="SettingAnimatedIcon"
+                    Width="16"
+                    Height="16">
+                    <winui:AnimatedIcon.Source>
+                        <animatedvisuals:AnimatedSettingsVisualSource />
+                    </winui:AnimatedIcon.Source>
+                    <winui:AnimatedIcon.FallbackIconSource>
+                        <winui:SymbolIconSource Symbol="Setting" />
+                    </winui:AnimatedIcon.FallbackIconSource>
+                </winui:AnimatedIcon>
+            </Button>
+        </Grid>
+        <ScrollViewer Grid.Row="1">
+            <Frame x:Name="shellFrame" />
+        </ScrollViewer>
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup>
                 <VisualState>
@@ -149,5 +148,6 @@
                 </VisualState>
             </VisualStateGroup>
         </VisualStateManager.VisualStateGroups>
-    </ScrollViewer>
+    </Grid>
+
 </Page>
