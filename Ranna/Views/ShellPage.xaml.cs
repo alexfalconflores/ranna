@@ -1,8 +1,6 @@
 ﻿using Ranna.ViewModels;
 using Windows.ApplicationModel.Core;
-using Windows.UI;
 using Windows.UI.Core;
-using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 
@@ -28,9 +26,6 @@ namespace Ranna.Views
         {
             var coreTitleBar = CoreApplication.GetCurrentView().TitleBar;
             coreTitleBar.ExtendViewIntoTitleBar = true;
-            var titleBar = ApplicationView.GetForCurrentView().TitleBar;
-            titleBar.BackgroundColor = Colors.Transparent;
-            titleBar.ButtonBackgroundColor = Colors.Transparent;
             Window.Current.SetTitleBar(AppTitleBar);
             coreTitleBar.LayoutMetricsChanged += (s, e) =>
             {
