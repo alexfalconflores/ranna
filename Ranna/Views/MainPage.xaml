@@ -28,13 +28,21 @@
             HorizontalAlignment="Center"
             FontSize="200"
             FontWeight="Bold"
-            Text="61" />
+            Text="{x:Bind ViewModel.RandomNumber, Mode=OneWay}" />
+        <winui:InfoBar
+            x:Name="InfoBarError"
+            x:Uid="InfoBar_Error"
+            Grid.ColumnSpan="3"
+            IsOpen="{x:Bind ViewModel.InfoBarIsOpen, Mode=TwoWay}"
+            Message="{x:Bind ViewModel.InfoBarMessage, Mode=OneWay}"
+            Severity="Error" />
         <winui:NumberBox
             Grid.Row="1"
             MinWidth="170"
             Minimum="0"
             PlaceholderText="0"
-            ValidationMode="InvalidInputOverwritten" />
+            ValidationMode="InvalidInputOverwritten"
+            Value="{x:Bind ViewModel.MinorNumber, Mode=TwoWay}" />
         <Line
             Grid.Row="1"
             Grid.Column="1"
@@ -52,13 +60,15 @@
             MinWidth="170"
             Minimum="1"
             PlaceholderText="1000"
-            ValidationMode="InvalidInputOverwritten" />
+            ValidationMode="InvalidInputOverwritten"
+            Value="{x:Bind ViewModel.MajorNumber, Mode=TwoWay}" />
         <Button
             Grid.Row="2"
             Grid.ColumnSpan="3"
             MinWidth="150"
             Margin="0,30,0,0"
             HorizontalAlignment="Center"
+            Command="{x:Bind ViewModel.GenerateRandomNumberCommand}"
             Content="Generate"
             Style="{StaticResource AccentButtonStyle}" />
     </Grid>
