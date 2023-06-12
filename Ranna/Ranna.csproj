@@ -164,7 +164,7 @@
     <Compile Include="Services\ThemeSelectorService.cs" />
     <Compile Include="Services\ThemeTitleBar.cs" />
     <Compile Include="Services\ToastNotificationsService.cs" />
-    <Compile Include="Services\ToastNotificationsService.Samples.cs" />
+    <Compile Include="Services\ToastNotificationsService.Toast.cs" />
     <Compile Include="Services\WhatsNewDisplayService.cs" />
     <Compile Include="StateTriggers\ControlSizeTrigger.cs" />
     <Compile Include="ViewModels\MainViewModel.cs" />

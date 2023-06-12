@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Ranna.Core.Helpers;
 using Ranna.Helpers;
+using Ranna.Services;
 using System;
 
 namespace Ranna.ViewModels
@@ -31,15 +33,21 @@ namespace Ranna.ViewModels
         {
             if (double.IsNaN(MinorNumber) || double.IsNaN(MajorNumber))
             {
-                ValidateInfoBarError("InfoBar_Error_Message_IsNaN".GetLocalized());
+                var errorNaN = "InfoBar_Error_Message_IsNaN".GetLocalized();
+                ValidateInfoBarError(errorNaN);
+                Singleton<ToastNotificationsService>.Instance.ShowErrorToastNotification(errorNaN);
             }
             if (MinorNumber > MajorNumber)
             {
-                ValidateInfoBarError("InfoBar_Error_Message_Less".GetLocalized());
+                var errorLess = "InfoBar_Error_Message_Less".GetLocalized();
+                ValidateInfoBarError(errorLess);
+                Singleton<ToastNotificationsService>.Instance.ShowErrorToastNotification(errorLess);
             }
             if (MinorNumber == MajorNumber)
             {
-                ValidateInfoBarError("infoBar_Error_Message_Equals".GetLocalized());
+                var errorEquals = "InfoBar_Error_Message_Equals".GetLocalized();
+                ValidateInfoBarError(errorEquals);
+                Singleton<ToastNotificationsService>.Instance.ShowErrorToastNotification(errorEquals);
             }
             if (MinorNumber < MajorNumber)
             {
@@ -51,9 +59,7 @@ namespace Ranna.ViewModels
         private void ValidateInfoBarError(string message)
         {
             if (InfoBarIsOpen == false)
-            {
                 InfoBarIsOpen = true;
-            }
             InfoBarMessage = message;
         }
     }
