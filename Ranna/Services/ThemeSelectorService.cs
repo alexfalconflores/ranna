@@ -1,17 +1,18 @@
-﻿using System;
+﻿using Ranna.Helpers;
+using System;
 using System.Threading.Tasks;
-
-using Ranna.Helpers;
-
 using Windows.ApplicationModel.Core;
 using Windows.Storage;
 using Windows.UI.Core;
+using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 
 namespace Ranna.Services
 {
     public static class ThemeSelectorService
     {
+        private static readonly UISettings _uiSetting;
+        private static ThemeTitleBar themeTitleBar;
         private const string SettingsKey = "AppBackgroundRequestedTheme";
 
         public static ElementTheme Theme { get; set; } = ElementTheme.Default;
@@ -19,6 +20,9 @@ namespace Ranna.Services
         public static async Task InitializeAsync()
         {
             Theme = await LoadThemeFromSettingsAsync();
+            themeTitleBar = new ThemeTitleBar(Window.Current);
+            // Theme Default
+            themeTitleBar.SetTheme();
         }
 
         public static async Task SetThemeAsync(ElementTheme theme)
@@ -38,6 +42,8 @@ namespace Ranna.Services
                     if (Window.Current.Content is FrameworkElement frameworkElement)
                     {
                         frameworkElement.RequestedTheme = Theme;
+                        // Change Theme manually
+                        themeTitleBar.SetTheme();
                     }
                 });
             }
@@ -60,5 +66,6 @@ namespace Ranna.Services
         {
             await ApplicationData.Current.LocalSettings.SaveAsync(SettingsKey, theme.ToString());
         }
+
     }
 }
