@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Diagnostics;
 using Windows.UI;
 using Windows.UI.Core;
 using Windows.UI.ViewManagement;
@@ -50,8 +49,6 @@ namespace Ranna.Services
                 ElementTheme.Dark => false,
                 _ => (Window.Current.Content as FrameworkElement).RequestedTheme == ElementTheme.Light,
             };
-
-            Debug.WriteLine($"ThemeTitleBar.SetThemeForTitleBar({theme}) isLightTheme={isLightTheme}");
 
             ApplicationViewTitleBar titleBar = ApplicationView.GetForCurrentView().TitleBar;
 
