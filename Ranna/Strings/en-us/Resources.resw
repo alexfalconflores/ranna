@@ -255,4 +255,8 @@ Your Random Number Generator!</value>
     <value>Minor number must be less than major number</value>
     <comment>InfoBar message: Minor number must be less than major number</comment>
   </data>
+  <data name="ToastNotificationError_Title" xml:space="preserve">
+    <value>Error</value>
+    <comment>Toast Notification Error Title (file ToastNotificationsService.Toast.cs)</comment>
+  </data>
 </root>
