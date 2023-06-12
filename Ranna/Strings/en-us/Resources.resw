@@ -238,4 +238,20 @@ Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Ma
     <value>Rate and review</value>
     <comment>Rate and review</comment>
   </data>
+  <data name="InfoBar_Error.Title" xml:space="preserve">
+    <value>Error</value>
+    <comment>InfoBar Error Title </comment>
+  </data>
+  <data name="infoBar_Error_Message_Equals" xml:space="preserve">
+    <value>Minor number must be different than major number</value>
+    <comment>InfoBar message: Minor number must be different than major number</comment>
+  </data>
+  <data name="InfoBar_Error_Message_IsNaN" xml:space="preserve">
+    <value>You need to write a number</value>
+    <comment>InfoBar message: You need to write a number</comment>
+  </data>
+  <data name="InfoBar_Error_Message_Less" xml:space="preserve">
+    <value>Minor number must be less than major number</value>
+    <comment>InfoBar message: Minor number must be less than major number</comment>
+  </data>
 </root>
