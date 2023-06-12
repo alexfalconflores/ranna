@@ -122,7 +122,7 @@
     <comment>Application display name</comment>
   </data>
   <data name="AppDescription" xml:space="preserve">
-    <value>Ranna</value>
+    <value>This app will allow you to generate random numbers easily. Simply set a minimum and maximum number, and you will get a random number within that range.</value>
     <comment>Application description</comment>
   </data>
   <data name="Main_Title.Text" xml:space="preserve">
