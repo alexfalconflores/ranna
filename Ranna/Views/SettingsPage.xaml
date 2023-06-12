@@ -120,7 +120,7 @@
                                     Glyph="&#xE950;" />
                                 <TextBlock Text="{x:Bind ViewModel.AppArchitecture, Mode=OneWay}" />
                             </StackPanel>
-                            <HyperlinkButton x:Uid="Feedback" />
+                            <HyperlinkButton x:Uid="Feedback" NavigateUri="https://github.com/alexfalconflores/ranna" />
                             <HyperlinkButton x:Uid="Rate_Review" Command="{x:Bind ViewModel.RateAndReviewCommand}" />
                             <HyperlinkButton x:Uid="My_Apps" Command="{x:Bind ViewModel.MyAppsCommand}" />
                         </StackPanel>
