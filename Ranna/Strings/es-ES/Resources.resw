@@ -205,7 +205,6 @@ Aquí tienes algunas ideas sobre cómo puedes utilizarla:
   </data>
   <data name="FirstRunDialog.Title" xml:space="preserve">
     <value>Bienvenido a Ranna: 
-
 ¡Tu generador de números aleatorios!</value>
     <comment>First use prompt message title</comment>
   </data>
