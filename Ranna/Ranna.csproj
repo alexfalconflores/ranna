@@ -323,6 +323,7 @@
     <None Include=".editorconfig" />
     <None Include="Ranna_TemporaryKey.pfx" />
     <None Include="README.md" />
+    <PRIResource Include="Strings\es-ES\Resources.resw" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
