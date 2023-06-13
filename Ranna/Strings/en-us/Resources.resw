@@ -259,4 +259,8 @@ Your Random Number Generator!</value>
     <value>Error</value>
     <comment>Toast Notification Error Title (file ToastNotificationsService.Toast.cs)</comment>
   </data>
+  <data name="GenerateRandom_Button.Content" xml:space="preserve">
+    <value>Generate</value>
+    <comment>Generate a random number</comment>
+  </data>
 </root>
