@@ -63,13 +63,13 @@
             ValidationMode="InvalidInputOverwritten"
             Value="{x:Bind ViewModel.MajorNumber, Mode=TwoWay}" />
         <Button
+            x:Uid="GenerateRandom_Button"
             Grid.Row="2"
             Grid.ColumnSpan="3"
             MinWidth="150"
             Margin="0,30,0,0"
             HorizontalAlignment="Center"
             Command="{x:Bind ViewModel.GenerateRandomNumberCommand}"
-            Content="Generate"
             Style="{StaticResource AccentButtonStyle}" />
     </Grid>
 
