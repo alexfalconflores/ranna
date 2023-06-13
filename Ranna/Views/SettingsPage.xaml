@@ -107,7 +107,7 @@
                     Style="{ThemeResource DetailBodyBaseMediumStyle}"
                     Text="{x:Bind ViewModel.VersionDescription}" />
                 <labs:SettingsExpander.Items>
-                    <labs:SettingsCard>
+                    <labs:SettingsCard ContentAlignment="Left">
                         <StackPanel>
                             <StackPanel
                                 Margin="0,0,0,8"
@@ -133,7 +133,7 @@
                     <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xEA86;" />
                 </labs:SettingsExpander.HeaderIcon>
                 <labs:SettingsExpander.Items>
-                    <labs:SettingsCard>
+                    <labs:SettingsCard ContentAlignment="Left">
                         <StackPanel>
                             <TextBlock
                                 x:Uid="Library_Description"
