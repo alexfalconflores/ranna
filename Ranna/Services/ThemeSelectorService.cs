@@ -4,14 +4,12 @@ using System.Threading.Tasks;
 using Windows.ApplicationModel.Core;
 using Windows.Storage;
 using Windows.UI.Core;
-using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 
 namespace Ranna.Services
 {
     public static class ThemeSelectorService
     {
-        private static readonly UISettings _uiSetting;
         private static ThemeTitleBar themeTitleBar;
         private const string SettingsKey = "AppBackgroundRequestedTheme";
 
