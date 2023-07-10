@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Ranna.Helpers;
+using Microsoft.Toolkit.Uwp;
 using Ranna.Services;
 using System;
 using System.Threading.Tasks;
@@ -27,26 +27,6 @@ namespace Ranna.ViewModels
 
         [ObservableProperty]
         private ProcessorArchitecture appArchitecture;
-
-        //private ICommand _switchThemeCommand;
-
-        //public ICommand SwitchThemeCommand
-        //{
-        //    get
-        //    {
-        //        if (_switchThemeCommand == null)
-        //        {
-        //            _switchThemeCommand = new RelayCommand<ElementTheme>(
-        //                async (param) =>
-        //                {
-        //                    ElementTheme = param;
-        //                    await ThemeSelectorService.SetThemeAsync(param);
-        //                });
-        //        }
-
-        //        return _switchThemeCommand;
-        //    }
-        //}
 
         [RelayCommand]
         private async void SwitchTheme(ElementTheme elementTheme)
