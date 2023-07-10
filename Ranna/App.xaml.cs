@@ -1,6 +1,7 @@
 ﻿using Ranna.Services;
 using System;
 using Windows.ApplicationModel.Activation;
+using Windows.UI.ViewManagement;
 using Windows.UI.Xaml;
 
 namespace Ranna
@@ -27,6 +28,7 @@ namespace Ranna
         {
             if (!args.PrelaunchActivated)
             {
+                ApplicationView.GetForCurrentView().SetPreferredMinSize(new Windows.Foundation.Size(500, 600));
                 await ActivationService.ActivateAsync(args);
             }
         }
