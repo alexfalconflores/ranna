@@ -263,4 +263,8 @@ Your Random Number Generator!</value>
     <value>Generate</value>
     <comment>Generate a random number</comment>
   </data>
+  <data name="Website.Content" xml:space="preserve">
+    <value>Website</value>
+    <comment>app website</comment>
+  </data>
 </root>

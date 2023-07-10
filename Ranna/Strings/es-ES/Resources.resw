@@ -264,4 +264,8 @@ Aquí tienes algunas ideas sobre cómo puedes utilizarla:
     <value>Generar</value>
     <comment>Generate a random number</comment>
   </data>
+  <data name="Website.Content" xml:space="preserve">
+    <value>Página Web</value>
+    <comment>app website</comment>
+  </data>
 </root>
