@@ -170,14 +170,19 @@
     <comment>Personalization text for Settings</comment>
   </data>
   <data name="WhatsNew_Body.Text" xml:space="preserve">
-    <value>Sustituye el contenido de este cuadro de diálogo por el que sea apropiado para tu aplicación.
-Puede incluir listas de correcciones de errores y nuevas funciones.
-No te sientas limitado a sólo texto. También puedes incluir imágenes y animaciones si lo deseas.
+    <value>1) Caché de navegación en la página principal:
+     • Se ha agregado un caché de navegación en la página principal de la aplicación para recordar los datos.
+2) Tamaño mínimo de la ventana:
+     • La ventana de la aplicación ahora tiene un tamaño mínimo de 500x600 píxeles, para garantizar que los elementos de la interfaz se muestren         correctamente.
+    • Los usuarios pueden ajustar el tamaño de la ventana según sus preferencias, pero nunca se reducirá más allá del tamaño mínimo establecido.
+3) Animación en la configuración:
+    • La animación proporciona una transición suave y visualmente atractiva entre las diferentes opciones de configuración.
+4) Botón para ir a la aplicación web:
+    • Se ha agregado un botón en la página de configuración.
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.
-Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.
-Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.
-Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.</value>
+    • Este botón permite a los usuarios acceder directamente a la aplicación web relacionada desde la propia aplicación.
+
+    • Al hacer clic en el Botón, se abrirá el navegador web predeterminado del usuario y se dirigirá a la aplicación web correspondiente.</value>
     <comment>What's new prompt message body</comment>
   </data>
   <data name="WhatsNewDialog.Title" xml:space="preserve">

@@ -170,14 +170,17 @@
     <comment>Personalization text for Settings</comment>
   </data>
   <data name="WhatsNew_Body.Text" xml:space="preserve">
-    <value>Replace the content of this dialog with whatever content is appropriate to your app.
-You might want to consider lists of bug fixes and new features.
-Don't feel restricted to just text. You can also include images and animations if you wish too.
-
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.
-Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.
-Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.
-Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.</value>
+    <value>1) Navigation cache on the main page:
+     • A navigation cache has been added to the main page of the application to remember data.
+2) Minimum window size:
+    • The application window now has a minimum size of 500x600 pixels, to ensure that the interface elements are displayed correctly.
+    • Users can adjust the window size according to their preferences, but it will never shrink beyond the set minimum size.
+3) Animation in the settings:
+    • Animation provides a smooth and visually appealing transition between different configuration options.
+4) Button to go to the web application:
+    • A button has been added to the settings page.
+    • This button allows users to directly access the related web application from within the application itself.
+    • Clicking the Button will open the user's default web browser and direct to the related web application.</value>
     <comment>What's new prompt message body</comment>
   </data>
   <data name="WhatsNewDialog.Title" xml:space="preserve">
