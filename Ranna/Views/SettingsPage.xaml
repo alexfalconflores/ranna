@@ -96,12 +96,23 @@
                 x:Uid="Settings_About"
                 Margin="{StaticResource MediumTopMargin}"
                 FontFamily="Segoe UI Variable Text"
-                Style="{ThemeResource NavigationViewItemHeaderTextStyle}" />
+                Style="{ThemeResource NavigationViewItemHeaderTextStyle}">
+                <TextBlock.Transitions>
+                    <TransitionCollection>
+                        <RepositionThemeTransition />
+                    </TransitionCollection>
+                </TextBlock.Transitions>
+            </TextBlock>
 
             <labs:SettingsExpander Description="Alex Falcon Flores" Header="{x:Bind ViewModel.AppDisplayName, Mode=OneWay}">
                 <labs:SettingsExpander.HeaderIcon>
                     <winui:ImageIcon Source="ms-appx:///Assets/AppLogo.svg" />
                 </labs:SettingsExpander.HeaderIcon>
+                <labs:SettingsExpander.Transitions>
+                    <TransitionCollection>
+                        <RepositionThemeTransition />
+                    </TransitionCollection>
+                </labs:SettingsExpander.Transitions>
                 <TextBlock
                     FontSize="12"
                     Style="{ThemeResource DetailBodyBaseMediumStyle}"
@@ -120,6 +131,7 @@
                                     Glyph="&#xE950;" />
                                 <TextBlock Text="{x:Bind ViewModel.AppArchitecture, Mode=OneWay}" />
                             </StackPanel>
+                            <HyperlinkButton x:Uid="Website" NavigateUri="https://ranna.vercel.app/" />
                             <HyperlinkButton x:Uid="Feedback" NavigateUri="https://github.com/alexfalconflores/ranna" />
                             <HyperlinkButton x:Uid="Rate_Review" Command="{x:Bind ViewModel.RateAndReviewCommand}" />
                             <HyperlinkButton x:Uid="My_Apps" Command="{x:Bind ViewModel.MyAppsCommand}" />
@@ -132,6 +144,11 @@
                 <labs:SettingsExpander.HeaderIcon>
                     <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xEA86;" />
                 </labs:SettingsExpander.HeaderIcon>
+                <labs:SettingsExpander.Transitions>
+                    <TransitionCollection>
+                        <RepositionThemeTransition />
+                    </TransitionCollection>
+                </labs:SettingsExpander.Transitions>
                 <labs:SettingsExpander.Items>
                     <labs:SettingsCard ContentAlignment="Left">
                         <StackPanel>
