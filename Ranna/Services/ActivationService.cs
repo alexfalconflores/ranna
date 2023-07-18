@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 
 using Ranna.Activation;
-using Ranna.Core.Helpers;
+using Ranna.Helpers;
 using Ranna.Services;
 
 using Windows.ApplicationModel.Activation;
@@ -13,123 +13,122 @@ using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
 using Windows.UI.Xaml.Input;
 
-namespace Ranna.Services
+namespace Ranna.Services;
+
+// For more information on understanding and extending activation flow see
+// https://github.com/microsoft/TemplateStudio/blob/main/docs/UWP/activation.md
+internal class ActivationService
 {
-    // For more information on understanding and extending activation flow see
-    // https://github.com/microsoft/TemplateStudio/blob/main/docs/UWP/activation.md
-    internal class ActivationService
+    private readonly App _app;
+    private readonly Type _defaultNavItem;
+    private Lazy<UIElement> _shell;
+
+    private object _lastActivationArgs;
+
+    public static readonly KeyboardAccelerator AltLeftKeyboardAccelerator = BuildKeyboardAccelerator(VirtualKey.Left, VirtualKeyModifiers.Menu);
+
+    public static readonly KeyboardAccelerator BackKeyboardAccelerator = BuildKeyboardAccelerator(VirtualKey.GoBack);
+
+    public ActivationService(App app, Type defaultNavItem, Lazy<UIElement> shell = null)
     {
-        private readonly App _app;
-        private readonly Type _defaultNavItem;
-        private Lazy<UIElement> _shell;
+        _app = app;
+        _shell = shell;
+        _defaultNavItem = defaultNavItem;
+    }
 
-        private object _lastActivationArgs;
-
-        public static readonly KeyboardAccelerator AltLeftKeyboardAccelerator = BuildKeyboardAccelerator(VirtualKey.Left, VirtualKeyModifiers.Menu);
-
-        public static readonly KeyboardAccelerator BackKeyboardAccelerator = BuildKeyboardAccelerator(VirtualKey.GoBack);
-
-        public ActivationService(App app, Type defaultNavItem, Lazy<UIElement> shell = null)
+    public async Task ActivateAsync(object activationArgs)
+    {
+        if (IsInteractive(activationArgs))
         {
-            _app = app;
-            _shell = shell;
-            _defaultNavItem = defaultNavItem;
-        }
+            // Initialize services that you need before app activation
+            // take into account that the splash screen is shown while this code runs.
+            await InitializeAsync();
 
-        public async Task ActivateAsync(object activationArgs)
-        {
-            if (IsInteractive(activationArgs))
+            // Do not repeat app initialization when the Window already has content,
+            // just ensure that the window is active
+            if (Window.Current.Content == null)
             {
-                // Initialize services that you need before app activation
-                // take into account that the splash screen is shown while this code runs.
-                await InitializeAsync();
-
-                // Do not repeat app initialization when the Window already has content,
-                // just ensure that the window is active
-                if (Window.Current.Content == null)
+                // Create a Shell or Frame to act as the navigation context
+                Window.Current.Content = _shell?.Value ?? new Frame();
+                NavigationService.NavigationFailed += (sender, e) =>
                 {
-                    // Create a Shell or Frame to act as the navigation context
-                    Window.Current.Content = _shell?.Value ?? new Frame();
-                    NavigationService.NavigationFailed += (sender, e) =>
-                    {
-                        throw e.Exception;
-                    };
-                }
+                    throw e.Exception;
+                };
             }
+        }
 
-            // Depending on activationArgs one of ActivationHandlers or DefaultActivationHandler
-            // will navigate to the first page
-            await HandleActivationAsync(activationArgs);
-            _lastActivationArgs = activationArgs;
+        // Depending on activationArgs one of ActivationHandlers or DefaultActivationHandler
+        // will navigate to the first page
+        await HandleActivationAsync(activationArgs);
+        _lastActivationArgs = activationArgs;
 
-            if (IsInteractive(activationArgs))
+        if (IsInteractive(activationArgs))
+        {
+            // Ensure the current window is active
+            Window.Current.Activate();
+
+            // Tasks after activation
+            await StartupAsync();
+        }
+    }
+
+    private static KeyboardAccelerator BuildKeyboardAccelerator(VirtualKey key, VirtualKeyModifiers? modifiers = null)
+    {
+        var keyboardAccelerator = new KeyboardAccelerator() { Key = key };
+        if (modifiers.HasValue)
+        {
+            keyboardAccelerator.Modifiers = modifiers.Value;
+        }
+
+        keyboardAccelerator.Invoked += OnKeyboardAcceleratorInvoked;
+        return keyboardAccelerator;
+    }
+
+    private static void OnKeyboardAcceleratorInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
+    {
+        var result = NavigationService.GoBack();
+        args.Handled = result;
+    }
+
+    private async Task InitializeAsync()
+    {
+        await ThemeSelectorService.InitializeAsync().ConfigureAwait(false);
+    }
+
+    private async Task HandleActivationAsync(object activationArgs)
+    {
+        var activationHandler = GetActivationHandlers()
+                                            .FirstOrDefault(h => h.CanHandle(activationArgs));
+
+        if (activationHandler != null)
+        {
+            await activationHandler.HandleAsync(activationArgs);
+        }
+
+        if (IsInteractive(activationArgs))
+        {
+            var defaultHandler = new DefaultActivationHandler(_defaultNavItem);
+            if (defaultHandler.CanHandle(activationArgs))
             {
-                // Ensure the current window is active
-                Window.Current.Activate();
-
-                // Tasks after activation
-                await StartupAsync();
+                await defaultHandler.HandleAsync(activationArgs);
             }
         }
+    }
 
-        private static KeyboardAccelerator BuildKeyboardAccelerator(VirtualKey key, VirtualKeyModifiers? modifiers = null)
-        {
-            var keyboardAccelerator = new KeyboardAccelerator() { Key = key };
-            if (modifiers.HasValue)
-            {
-                keyboardAccelerator.Modifiers = modifiers.Value;
-            }
+    private async Task StartupAsync()
+    {
+        await ThemeSelectorService.SetRequestedThemeAsync();
+        await WhatsNewDisplayService.ShowIfAppropriateAsync();
+        await FirstRunDisplayService.ShowIfAppropriateAsync();
+    }
 
-            keyboardAccelerator.Invoked += OnKeyboardAcceleratorInvoked;
-            return keyboardAccelerator;
-        }
+    private IEnumerable<ActivationHandler> GetActivationHandlers()
+    {
+        yield return Singleton<ToastNotificationsService>.Instance;
+    }
 
-        private static void OnKeyboardAcceleratorInvoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
-        {
-            var result = NavigationService.GoBack();
-            args.Handled = result;
-        }
-
-        private async Task InitializeAsync()
-        {
-            await ThemeSelectorService.InitializeAsync().ConfigureAwait(false);
-        }
-
-        private async Task HandleActivationAsync(object activationArgs)
-        {
-            var activationHandler = GetActivationHandlers()
-                                                .FirstOrDefault(h => h.CanHandle(activationArgs));
-
-            if (activationHandler != null)
-            {
-                await activationHandler.HandleAsync(activationArgs);
-            }
-
-            if (IsInteractive(activationArgs))
-            {
-                var defaultHandler = new DefaultActivationHandler(_defaultNavItem);
-                if (defaultHandler.CanHandle(activationArgs))
-                {
-                    await defaultHandler.HandleAsync(activationArgs);
-                }
-            }
-        }
-
-        private async Task StartupAsync()
-        {
-            await ThemeSelectorService.SetRequestedThemeAsync();
-            await WhatsNewDisplayService.ShowIfAppropriateAsync();
-            await FirstRunDisplayService.ShowIfAppropriateAsync();
-        }
-
-        private IEnumerable<ActivationHandler> GetActivationHandlers()
-        {
-            yield return Singleton<ToastNotificationsService>.Instance;
-        }
-
-        private bool IsInteractive(object args)
-        {
-            return args is IActivatedEventArgs;
-        }
+    private bool IsInteractive(object args)
+    {
+        return args is IActivatedEventArgs;
     }
 }

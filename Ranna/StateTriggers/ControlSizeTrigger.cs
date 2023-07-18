@@ -1,49 +1,48 @@
 ﻿using Windows.UI.Xaml;
 
-namespace Ranna.StateTriggers
+namespace Ranna.StateTriggers;
+
+public class ControlSizeTrigger : StateTriggerBase
 {
-    public class ControlSizeTrigger : StateTriggerBase
+    private double _currentWidth;
+    private FrameworkElement _targetElement;
+
+    public double MinWidth { get; set; } = -1;
+
+    public FrameworkElement TargetElement
     {
-        private double _currentWidth;
-        private FrameworkElement _targetElement;
-
-        public double MinWidth { get; set; } = -1;
-
-        public FrameworkElement TargetElement
+        get => _targetElement;
+        set
         {
-            get => _targetElement;
-            set
+            if (_targetElement != null)
             {
-                if (_targetElement != null)
-                {
-                    _targetElement.SizeChanged -= OnTargetElementSizeChanged;
-                }
-
-                _targetElement = value;
-                _targetElement.SizeChanged += OnTargetElementSizeChanged;
+                _targetElement.SizeChanged -= OnTargetElementSizeChanged;
             }
-        }
 
-        public ControlSizeTrigger()
-        {
+            _targetElement = value;
+            _targetElement.SizeChanged += OnTargetElementSizeChanged;
         }
+    }
 
-        private void OnTargetElementSizeChanged(object sender, SizeChangedEventArgs e)
+    public ControlSizeTrigger()
+    {
+    }
+
+    private void OnTargetElementSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        _currentWidth = e.NewSize.Width;
+        UpdateTrigger();
+    }
+
+    private void UpdateTrigger()
+    {
+        if (_targetElement == null || MinWidth == 0)
         {
-            _currentWidth = e.NewSize.Width;
-            UpdateTrigger();
+            SetActive(false);
         }
-
-        private void UpdateTrigger()
+        else
         {
-            if (_targetElement == null || MinWidth == 0)
-            {
-                SetActive(false);
-            }
-            else
-            {
-                SetActive(_currentWidth >= MinWidth);
-            }
+            SetActive(_currentWidth >= MinWidth);
         }
     }
 }

@@ -82,6 +82,7 @@
             </Grid.ColumnDefinitions>
             <Button
                 x:Name="GoBackButton"
+                x:Uid="Go_Back_Button"
                 Grid.Column="1"
                 Width="32"
                 Margin="0,0,2,0"
@@ -105,6 +106,7 @@
                 </winui:AnimatedIcon>
             </Button>
             <Button
+                x:Uid="Settings_Button"
                 Grid.Column="2"
                 Padding="6"
                 HorizontalAlignment="Right"

@@ -47,10 +47,7 @@
                     <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE790;" />
                 </labs:SettingsExpander.HeaderIcon>
                 <StackPanel Orientation="Horizontal" Spacing="10">
-                    <FontIcon
-                        FontFamily="Segoe Fluent Icons"
-                        FontSize="16"
-                        Glyph="{x:Bind ViewModel.ElementTheme, Converter={StaticResource ElementThemeToIconConverter}, Mode=OneWay}" />
+                    <FontIcon FontSize="16" Glyph="{x:Bind ViewModel.ElementTheme, Converter={StaticResource ElementThemeToIconConverter}, Mode=OneWay}" />
                     <TextBlock FontFamily="Segoe UI Variable Text" Text="{x:Bind ViewModel.ElementTheme, Converter={StaticResource ElementThemeToStringConverter}, Mode=OneWay}" />
                 </StackPanel>
                 <labs:SettingsExpander.Items>
@@ -126,7 +123,6 @@
                                 Spacing="8">
                                 <FontIcon
                                     Margin="12,0,0,0"
-                                    FontFamily="Segoe Fluent Icons"
                                     FontSize="14"
                                     Glyph="&#xE950;" />
                                 <TextBlock Text="{x:Bind ViewModel.AppArchitecture, Mode=OneWay}" />
@@ -142,7 +138,7 @@
 
             <labs:SettingsExpander x:Uid="Library_Used">
                 <labs:SettingsExpander.HeaderIcon>
-                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xEA86;" />
+                    <FontIcon Glyph="&#xEA86;" />
                 </labs:SettingsExpander.HeaderIcon>
                 <labs:SettingsExpander.Transitions>
                     <TransitionCollection>

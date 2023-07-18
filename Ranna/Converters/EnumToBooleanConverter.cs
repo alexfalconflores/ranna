@@ -2,43 +2,29 @@
 
 using Windows.UI.Xaml.Data;
 
-namespace Ranna.Converters
+namespace Ranna.Converters;
+
+public class EnumToBooleanConverter : IValueConverter
 {
-    public class EnumToBooleanConverter : IValueConverter
+    public Type EnumType { get; set; }
+
+    public object Convert(object value, Type targetType, object parameter, string language)
     {
-        public Type EnumType { get; set; }
+        if (parameter is not string enumString)
+            throw new ArgumentException("parameter must be an Enum name!");
+        if (!Enum.IsDefined(EnumType, value))
+            throw new ArgumentException("value must be an Enum!");
+        var enumValue = Enum.Parse(EnumType, enumString);
+        return enumValue.Equals(value);
+    }
 
-        public object Convert(object value, Type targetType, object parameter, string language)
+    public object ConvertBack(object value, Type targetType, object parameter, string language)
+    {
+        if (parameter is not string enumString)
         {
-            if (parameter is not string enumString)
-                throw new ArgumentException("parameter must be an Enum name!");
-            if (!Enum.IsDefined(EnumType, value))
-                throw new ArgumentException("value must be an Enum!");
-            var enumValue = Enum.Parse(EnumType, enumString);
-            return enumValue.Equals(value);
-            //if (parameter is string enumString)
-            //{
-            //    if (!Enum.IsDefined(EnumType, value))
-            //    {
-            //        throw new ArgumentException("value must be an Enum!");
-            //    }
-
-            //    var enumValue = Enum.Parse(EnumType, enumString);
-
-            //    return enumValue.Equals(value);
-            //}
-
-            //throw new ArgumentException("parameter must be an Enum name!");
+            throw new ArgumentException("parameter must be an Enum name!");
         }
+        return Enum.Parse(EnumType, enumString);
 
-        public object ConvertBack(object value, Type targetType, object parameter, string language)
-        {
-            if (parameter is not string enumString)
-            {
-                throw new ArgumentException("parameter must be an Enum name!");
-            }
-            return Enum.Parse(EnumType, enumString);
-
-        }
     }
 }

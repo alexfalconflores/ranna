@@ -170,19 +170,9 @@
     <comment>Personalization text for Settings</comment>
   </data>
   <data name="WhatsNew_Body.Text" xml:space="preserve">
-    <value>1) Caché de navegación en la página principal:
-     • Se ha agregado un caché de navegación en la página principal de la aplicación para recordar los datos.
-2) Tamaño mínimo de la ventana:
-     • La ventana de la aplicación ahora tiene un tamaño mínimo de 500x600 píxeles, para garantizar que los elementos de la interfaz se muestren         correctamente.
-    • Los usuarios pueden ajustar el tamaño de la ventana según sus preferencias, pero nunca se reducirá más allá del tamaño mínimo establecido.
-3) Animación en la configuración:
-    • La animación proporciona una transición suave y visualmente atractiva entre las diferentes opciones de configuración.
-4) Botón para ir a la aplicación web:
-    • Se ha agregado un botón en la página de configuración.
+    <value>• Se agregó Tooltips en el botón para ir a la configuración y para volver atrás.
 
-    • Este botón permite a los usuarios acceder directamente a la aplicación web relacionada desde la propia aplicación.
-
-    • Al hacer clic en el Botón, se abrirá el navegador web predeterminado del usuario y se dirigirá a la aplicación web correspondiente.</value>
+• Se solucionó la representación de iconos en la página configuración.</value>
     <comment>What's new prompt message body</comment>
   </data>
   <data name="WhatsNewDialog.Title" xml:space="preserve">
@@ -272,5 +262,13 @@ Aquí tienes algunas ideas sobre cómo puedes utilizarla:
   <data name="Website.Content" xml:space="preserve">
     <value>Página Web</value>
     <comment>app website</comment>
+  </data>
+  <data name="Go_Back_Button.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Volver</value>
+    <comment>Custom Title</comment>
+  </data>
+  <data name="Settings_Button.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ir a Configuración</value>
+    <comment>Custom Title</comment>
   </data>
 </root>
