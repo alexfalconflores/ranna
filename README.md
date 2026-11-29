@@ -1,15 +1,31 @@
-# Ranna UWP
+<p align="center">
+    <img src="images/Ranna.svg" alt="Ranna logo" />
+</p>
 
-Ranna is a simple random number generator app for Windows. It's build using the Universal Windows Platform (UWP) and is available 
-in the Microsoft Store.
+# Ranna
+Welcome to the official repo for Ranna.
+It's a web app. It uses Next.js, React, TypeScript, and Tailwind CSS.
+It's a desktop app. It primarily uses UWP.
 
-## C# Version
+<br>
 
-- C# 11.0
+<a href="https://apps.microsoft.com/store/detail/ranna/9MTCSJS9G777">
+    <img src="https://github.com/alexfalconflores/alexfalconflores/blob/main/img/microsoft-store.png?raw=true" height=80 alt="Get it from Microsoft"/>
+</a>
 
-## Libraries
+### Description
 
-Ranna uses the following libraries:
+Ranna will allow you to generate random numbers easily. Simply set a minimum and maximum number, and you will get a random number within that range.
+<br>
 
- - [PolySharp](https://github.com/Sergio0694/PolySharp)
- - [WinUI 2](https://docs.microsoft.com/en-us/windows/apps/winui/winui2/)	
+![m d 1](ranna/docs/images/m-d-1.webp)
+![m l 1](ranna/docs/images/m-l-1.webp)
+
+---
+
+## Autor
+<p align="center">
+	<img src="https://avatars.githubusercontent.com/u/75406302?v=4" height="200" alt="autor: Alex Falcon Flores"/>
+	<br>
+	<a href="https://github.com/alexfalconflores">Alex Stefano Falcon Flores</a>
+</p>
