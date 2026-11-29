@@ -1,15 +1,32 @@
-﻿*Recommended Markdown Viewer: [Markdown Editor](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.MarkdownEditor2)*
+<p align="center">
+    <img src="images/Ranna.svg" alt="Ranna logo" />
+</p>
 
-## Getting Started
+# Ranna
+Welcome to the official repo for Ranna.
+It's a web app. It uses Next.js, React, TypeScript, and Tailwind CSS.
+It's a desktop app. It primarily uses UWP.
 
-Browse and address `TODO:` comments in `View -> Task List` to learn the codebase and understand next steps for turning the generated code into production code.
+<br>
 
-Relaunch Template Studio to modify the project by right-clicking on the project in `View -> Solution Explorer` then selecting `Add -> New Item (Template Studio)`.
+<a href="https://apps.microsoft.com/store/detail/ranna/9MTCSJS9G777">
+    <img src="https://github.com/alexfalconflores/alexfalconflores/blob/main/img/microsoft-store.png?raw=true" height=80 alt="Get it from Microsoft"/>
+</a>
 
-## Changelog
+### Description
 
-See [releases](https://github.com/microsoft/TemplateStudio/releases) and [milestones](https://github.com/microsoft/TemplateStudio/milestones).
+Ranna will allow you to generate random numbers easily. Simply set a minimum and maximum number, and you will get a random number within that range.
+<br>
 
-## Feedback
+![m d 1](docs/images/m-d-1.webp)
+![m l 1](docs/images/m-l-1.webp)
 
-Bugs and feature requests should be filed at https://aka.ms/templatestudio.
+
+---
+
+## Autor
+<p align="center">
+	<img src="https://avatars.githubusercontent.com/u/75406302?v=4" height="200" alt="autor: Alex Falcon Flores"/>
+	<br>
+	<a href="https://github.com/alexfalconflores">Alex Stefano Falcon Flores</a>
+</p>
